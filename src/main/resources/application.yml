@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: api-test-knife
+
+server:
+  port: 8080
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui
+
