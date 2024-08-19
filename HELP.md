@@ -47,8 +47,9 @@ OpenAPI3规范：依赖Springdoc项目，更新发版频率非常快，建议开
 
 ## 2.直接使用springdoc
 由于knife4j 4.0 openapi3规范底层就是用springdoc，先直接用 springdoc试试
+springdoc内部使用的就是 swagger的 ui
 ```xml
-springboot 2.x版本
+<!--springboot 2.x版本-->
 <dependency>
     <groupId>org.springdoc</groupId>
     <artifactId>springdoc-openapi-ui</artifactId>
@@ -56,7 +57,7 @@ springboot 2.x版本
 </dependency>
 ```
 ```xml
-springboot 3.x版本
+<!--springboot 3.x版本-->
 <dependency>
     <groupId>org.springdoc</groupId>
     <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
@@ -64,3 +65,37 @@ springboot 3.x版本
 </dependency>
 ```
 
+## 3.使用knife4j
+我们直接看 springboot3使用knife4j的demo， 只支持openapi3规范
+注解和 springdoc 一样
+```xml
+<dependency>
+    <groupId>com.github.xiaoymin</groupId>
+    <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+    <version>4.5.0</version>
+</dependency>
+```
+```yaml
+# springdoc-openapi项目配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: org.example.apitestknife
+
+# knife4j的增强配置，不需要增强可以不配
+# 增加配置可查看官方文档： https://doc.xiaominfo.com/docs/features/enhance
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+```
+访问地址：
+- http://localhost:8080/swagger-ui.html
+- http://localhost:8080/doc.html
